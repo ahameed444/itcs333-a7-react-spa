@@ -1,7 +1,3 @@
-// ITCS333 A7 starter — root component.
-// Build your app here (or split into components in src/components/).
-// The API base is /api/items (mocked in tests and in dev via src/mocks).
-
 import { useCallback, useEffect, useState } from 'react';
 import ItemList from './components/ItemList';
 import ItemDetail from './components/ItemDetail';
@@ -35,11 +31,15 @@ export default function App() {
     fetchItems();
   }, [fetchItems]);
 
+  function handleCreated(newItem) {
+    setItems((prev) => [...prev, newItem]);
+  }
+
   return (
     <div>
       <h1>Items</h1>
 
-      <AddItemForm onCreated={fetchItems} />
+      <AddItemForm onCreated={handleCreated} />
 
       {loading && <p role="status">Loading...</p>}
       {!loading && error && <p role="alert">Error: {error}</p>}

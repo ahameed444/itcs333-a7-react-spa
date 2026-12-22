@@ -30,9 +30,10 @@ export default function AddItemForm({ onCreated }) {
         throw new Error(`Failed to add item (${res.status})`);
       }
 
+      const created = await res.json();
       setName('');
       if (onCreated) {
-        await onCreated();
+        onCreated(created);
       }
     } catch (err) {
       setSubmitError(err.message || 'Could not create item.');
